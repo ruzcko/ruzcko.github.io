@@ -42,6 +42,9 @@ for name in ASSETS:
     shutil.copy2(ROOT / name, OUT / name)
 if (ROOT / 'cv.pdf').is_file():
     shutil.copy2(ROOT / 'cv.pdf', OUT / 'cv.pdf')
+# the link-in-bio page at /links/
+(OUT / 'links').mkdir(exist_ok=True)
+shutil.copy2(ROOT / 'links' / 'index.html', OUT / 'links' / 'index.html')
 
 def redirect(route, target):
     folder = OUT / route
@@ -68,5 +71,6 @@ for slug in PUBLICATIONS:
 (OUT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    '<url><loc>https://ruzcko.com/</loc></url></urlset>')
+    '<url><loc>https://ruzcko.com/</loc></url>'
+    '<url><loc>https://ruzcko.com/links/</loc></url></urlset>')
 print('Static site assembled in _site')
